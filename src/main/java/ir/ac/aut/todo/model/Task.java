@@ -59,7 +59,7 @@ public final class Task {
 
     public void ensureEditable() {
         if (isDone()) {
-            throw new TodoException("فقط کار انجام‌نشده قابل ویرایش است.");
+            throw new TodoException(ErrorCode.TASK_NOT_EDITABLE);
         }
     }
 
@@ -70,7 +70,7 @@ public final class Task {
 
     public Task changeStatus(TaskStatus newStatus) {
         if (newStatus == status) {
-            throw new TodoException("کار هم‌اکنون در همین وضعیت است.");
+            throw new TodoException(ErrorCode.STATUS_UNCHANGED);
         }
         return new Task(id, listId, title, priority, deadline, newStatus);
     }

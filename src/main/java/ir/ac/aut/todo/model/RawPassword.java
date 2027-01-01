@@ -6,10 +6,10 @@ public record RawPassword(String value) {
 
     public static RawPassword of(String raw) {
         if (raw.isEmpty()) {
-            throw new TodoException("رمز عبور الزامی است.");
+            throw new TodoException(ErrorCode.PASSWORD_REQUIRED);
         }
         if (raw.codePointCount(0, raw.length()) < MIN_LENGTH) {
-            throw new TodoException("رمز عبور باید دست‌کم ۸ نویسه داشته باشد.");
+            throw new TodoException(ErrorCode.PASSWORD_TOO_SHORT);
         }
         return new RawPassword(raw);
     }

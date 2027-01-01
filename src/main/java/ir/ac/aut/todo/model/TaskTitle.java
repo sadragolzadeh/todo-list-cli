@@ -7,7 +7,7 @@ public record TaskTitle(String value) {
     public static TaskTitle of(String raw) {
         String value = raw.strip();
         if (value.isEmpty() || value.codePointCount(0, value.length()) > MAX_LENGTH) {
-            throw new TodoException("عنوان کار باید بین ۱ تا ۸۰ نویسه باشد.");
+            throw new TodoException(ErrorCode.INVALID_TASK_TITLE);
         }
         return new TaskTitle(value);
     }

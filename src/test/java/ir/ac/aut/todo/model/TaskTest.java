@@ -1,8 +1,8 @@
 package ir.ac.aut.todo.model;
 
+import static ir.ac.aut.todo.Rejections.assertRejected;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -34,15 +34,15 @@ class TaskTest {
     void doneTaskCannotBeEdited() {
         Task done = task.changeStatus(TaskStatus.DONE);
 
-        assertThrows(TodoException.class, () -> done.edit(done.title(), Priority.HIGH, null));
+        assertRejected(ErrorCode.TASK_NOT_EDITABLE, () -> done.edit(done.title(), Priority.HIGH, null));
     }
 
     @Test
     void currentStatusIsRejected() {
         Task done = task.changeStatus(TaskStatus.DONE);
 
-        assertThrows(TodoException.class, () -> task.changeStatus(TaskStatus.NOT_DONE));
-        assertThrows(TodoException.class, () -> done.changeStatus(TaskStatus.DONE));
+        assertRejected(ErrorCode.STATUS_UNCHANGED, () -> task.changeStatus(TaskStatus.NOT_DONE));
+        assertRejected(ErrorCode.STATUS_UNCHANGED, () -> done.changeStatus(TaskStatus.DONE));
         assertFalse(done.changeStatus(TaskStatus.NOT_DONE).isDone());
     }
 
