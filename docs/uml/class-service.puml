@@ -1,0 +1,124 @@
+@startuml class-service
+!pragma layout smetana
+!include _style.iuml
+left to right direction
+title Class diagram: service package and the repository interfaces it uses
+
+package service {
+  class AccountService {
+    -users: UserRepository
+    -hasher: PasswordHasher
+    -session: Session
+    +AccountService(users: UserRepository, hasher: PasswordHasher, session: Session)
+    +register(rawUsername: String, rawPassword: String): Username
+    +login(rawUsername: String, rawPassword: String): void
+    +logout(): void
+    +currentUsername(): Optional<Username>
+  }
+  class TaskListService {
+    -lists: TaskListRepository
+    -tasks: TaskRepository
+    -currentUser: CurrentUser
+    +TaskListService(lists: TaskListRepository, tasks: TaskRepository, currentUser: CurrentUser)
+    +createList(rawName: String): TaskList
+    +getList(listId: long): TaskList
+    +summaries(): List<TaskListSummary>
+    +deleteList(listId: long): void
+    -countRemaining(list: TaskList): long
+  }
+  class TaskService {
+    -tasks: TaskRepository
+    -lists: TaskListRepository
+    -currentUser: CurrentUser
+    -clock: Clock
+    +TaskService(tasks: TaskRepository, lists: TaskListRepository, currentUser: CurrentUser, clock: Clock)
+    +addTask(listId: long, rawTitle: String, priority: Priority, deadline: LocalDate): Task
+    +tasksOf(listId: long): List<Task>
+    +getTask(taskId: long): Task
+    +getEditableTask(taskId: long): Task
+    +editTask(taskId: long, changes: TaskChanges): void
+    +changeStatus(taskId: long, newStatus: TaskStatus): void
+    +deleteTask(taskId: long): void
+    -requireOwnList(listId: long): void
+  }
+  class OverdueTaskService {
+    -lists: TaskListRepository
+    -tasks: TaskRepository
+    -currentUser: CurrentUser
+    -clock: Clock
+    +OverdueTaskService(lists: TaskListRepository, tasks: TaskRepository, currentUser: CurrentUser, clock: Clock)
+    +overdueTasks(): List<OverdueTask>
+  }
+  interface CurrentUser <<interface>> {
+    +requireId(): long
+  }
+  class Session {
+    -user: User
+    ~start(user: User): void
+    ~end(): void
+    ~username(): Optional<Username>
+    +requireId(): long
+    ~requireGuest(): void
+  }
+  interface PasswordHasher <<interface>> {
+    +hash(password: RawPassword): PasswordHash
+    +matches(typedPassword: String, hash: PasswordHash): boolean
+  }
+  class Pbkdf2PasswordHasher {
+    -random: SecureRandom
+    +hash(password: RawPassword): PasswordHash
+    +matches(typedPassword: String, hash: PasswordHash): boolean
+  }
+  class TaskListSummary <<record>> {
+    -list: TaskList
+    -remainingTasks: long
+  }
+  class OverdueTask <<record>> {
+    -task: Task
+    -listName: ListName
+  }
+  class TaskChanges <<record>> {
+    -title: Optional<String>
+    -priority: Optional<Priority>
+    -deadline: DeadlineChange
+  }
+  interface DeadlineChange <<interface>> {
+    +applyTo(current: Deadline, today: LocalDate): Deadline
+  }
+  class "DeadlineChange.Keep" as Keep <<record>>
+  class "DeadlineChange.Remove" as Remove <<record>>
+  class "DeadlineChange.MoveTo" as MoveTo <<record>> {
+    -date: LocalDate
+  }
+}
+
+package repository {
+  interface UserRepository <<interface>>
+  interface TaskListRepository <<interface>>
+  interface TaskRepository <<interface>>
+}
+note "Members of the repository interfaces\nare in class-repository." as RepositoryNote
+RepositoryNote .. TaskRepository
+
+AccountService --> UserRepository
+AccountService --> PasswordHasher
+AccountService --> Session
+TaskListService --> TaskListRepository
+TaskListService --> TaskRepository
+TaskListService --> CurrentUser
+TaskListService ..> TaskListSummary
+TaskService --> TaskListRepository
+TaskService --> TaskRepository
+TaskService --> CurrentUser
+TaskService ..> TaskChanges
+OverdueTaskService --> TaskListRepository
+OverdueTaskService --> TaskRepository
+OverdueTaskService --> CurrentUser
+OverdueTaskService ..> OverdueTask
+CurrentUser <|.. Session
+PasswordHasher <|.. Pbkdf2PasswordHasher
+TaskChanges *-- DeadlineChange
+DeadlineChange <|.. Keep
+DeadlineChange <|.. Remove
+DeadlineChange <|.. MoveTo
+@enduml

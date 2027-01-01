@@ -1,0 +1,139 @@
+@startuml class-cli
+!pragma layout smetana
+!include _style.iuml
+title Class diagram: cli and bootstrap packages
+
+package bootstrap {
+  class TodoApplication {
+    +{static} main(args: String[]): void
+    +{static} run(in: BufferedReader, out: PrintWriter, clock: Clock): void
+    ~{static} createCli(users: UserRepository, lists: TaskListRepository, tasks: TaskRepository, terminal: Terminal, clock: Clock): TodoCli
+  }
+}
+package cli {
+  class TodoCli {
+    -accounts: AccountService
+    -menu: List<MenuItem>
+    -terminal: Terminal
+    +TodoCli(accounts: AccountService, menu: List<MenuItem>, terminal: Terminal)
+    +run(): void
+    -askChoice(): String
+    -execute(choice: String): void
+    -find(choice: String): MenuItem
+    -checkAccess(item: MenuItem): void
+    -currentAccess(): Access
+  }
+  class MainMenu {
+    +{static} items(accounts: AccountService, lists: TaskListService, tasks: TaskService, overdueTasks: OverdueTaskService, terminal: Terminal): List<MenuItem>
+  }
+  class MenuItem <<record>> {
+    -number: int
+    -label: String
+    -access: Access
+    -command: Command
+  }
+  enum "MenuItem.Access" as Access {
+    GUEST
+    USER
+  }
+  interface Command <<interface>> {
+    +execute(): void
+  }
+  class Terminal {
+    -in: BufferedReader
+    -out: PrintWriter
+    +Terminal(in: BufferedReader, out: PrintWriter)
+    +print(line: String): void
+    +ask(prompt: String): String
+  }
+  class InputParser {
+    +{static} id(text: String): long
+    +{static} priority(text: String): Priority
+    +{static} status(text: String): TaskStatus
+    +{static} date(text: String): LocalDate
+    +{static} isYes(text: String): boolean
+    ~{static} option(text: String): String
+  }
+  class Texts {
+    +{static} error(code: ErrorCode): String
+    +{static} priority(priority: Priority): String
+    +{static} status(status: TaskStatus): String
+    +{static} task(task: Task): String
+  }
+  class InvalidInputException {
+    +InvalidInputException(message: String)
+  }
+}
+package cli.command {
+  class RegisterCommand {
+    -accounts: AccountService
+  }
+  class LoginCommand {
+    -accounts: AccountService
+  }
+  class LogoutCommand {
+    -accounts: AccountService
+  }
+  class CreateListCommand {
+    -lists: TaskListService
+  }
+  class ShowListsCommand {
+    -lists: TaskListService
+  }
+  class DeleteListCommand {
+    -lists: TaskListService
+  }
+  class AddTaskCommand {
+    -lists: TaskListService
+    -tasks: TaskService
+  }
+  class ShowTasksCommand {
+    -lists: TaskListService
+    -tasks: TaskService
+  }
+  class EditTaskCommand {
+    -tasks: TaskService
+  }
+  class ChangeStatusCommand {
+    -tasks: TaskService
+  }
+  class DeleteTaskCommand {
+    -tasks: TaskService
+  }
+  class ShowOverdueTasksCommand {
+    -overdueTasks: OverdueTaskService
+  }
+}
+note "Every command also holds\na Terminal field." as CommandNote
+
+TodoApplication ..> TodoCli : creates
+TodoApplication ..> MainMenu
+MainMenu ..> MenuItem : creates
+TodoCli o-- "12" MenuItem
+TodoCli --> Terminal
+TodoCli ..> Texts
+TodoCli ..> InputParser
+InputParser ..> InvalidInputException : throws
+MenuItem --> Access
+MenuItem *-- Command
+Command <|.. RegisterCommand
+Command <|.. LoginCommand
+Command <|.. LogoutCommand
+Command <|.. CreateListCommand
+RegisterCommand <|.[hidden]. ShowListsCommand
+LoginCommand <|.[hidden]. DeleteListCommand
+LogoutCommand <|.[hidden]. AddTaskCommand
+CreateListCommand <|.[hidden]. ShowTasksCommand
+ShowListsCommand <|.[hidden]. EditTaskCommand
+DeleteListCommand <|.[hidden]. ChangeStatusCommand
+AddTaskCommand <|.[hidden]. DeleteTaskCommand
+ShowTasksCommand <|.[hidden]. ShowOverdueTasksCommand
+Command <|.. ShowListsCommand
+Command <|.. DeleteListCommand
+Command <|.. AddTaskCommand
+Command <|.. ShowTasksCommand
+Command <|.. EditTaskCommand
+Command <|.. ChangeStatusCommand
+Command <|.. DeleteTaskCommand
+Command <|.. ShowOverdueTasksCommand
+@enduml

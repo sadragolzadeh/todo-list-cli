@@ -1,0 +1,52 @@
+@startuml object
+!pragma layout smetana
+!include _style.iuml
+title Object diagram: one user, two lists and three tasks on 2027-01-10
+
+object "session: Session" as session
+object "ali: User" as ali {
+  id = 1
+  username = "ali"
+  passwordHash = "salt:hash"
+}
+object "shopping: TaskList" as shopping {
+  id = 1
+  ownerId = 1
+  name = "خرید"
+}
+object "university: TaskList" as university {
+  id = 2
+  ownerId = 1
+  name = "دانشگاه"
+}
+object "bread: Task" as bread {
+  id = 1
+  listId = 1
+  title = "نان"
+  priority = LOW
+  deadline = null
+  status = DONE
+}
+object "milk: Task" as milk {
+  id = 2
+  listId = 1
+  title = "شیر"
+  priority = MEDIUM
+  deadline = 2027-01-12
+  status = NOT_DONE
+}
+object "project: Task" as project {
+  id = 3
+  listId = 2
+  title = "پروژه"
+  priority = HIGH
+  deadline = 2027-01-15
+  status = NOT_DONE
+}
+session --> ali : user
+ali <-- shopping : ownerId
+ali <-- university : ownerId
+shopping <-- bread : listId
+shopping <-- milk : listId
+university <-- project : listId
+@enduml
