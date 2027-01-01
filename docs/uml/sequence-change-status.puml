@@ -1,0 +1,52 @@
+@startuml sequence-change-status
+!include _style.iuml
+title Sequence diagram: change task status (story 10)
+
+actor User
+participant ":TodoCli" as cli
+participant ":ChangeStatusCommand" as command
+participant ":TaskService" as service
+participant ":Session" as session
+participant ":TaskRepository" as tasks
+participant ":TaskListRepository" as lists
+participant "task: Task" as task
+
+User -> cli : 10
+cli -> cli : checkAccess(item)
+cli -> command ++ : execute()
+command -> User : ask task id
+User --> command : 1
+command -> service ++ : getTask(1)
+service -> session : requireId()
+session --> service : userId
+service -> tasks : findById(1)
+tasks --> service : Optional<Task>
+opt task found
+  service -> lists : findByIdAndOwner(task.listId(), userId)
+  lists --> service : Optional<TaskList>
+end
+alt task missing or owned by someone else
+  service --> command : TodoException(NOT_FOUND)
+  command --> cli : TodoException(NOT_FOUND)
+  cli -> User : «مورد یافت نشد»
+else task belongs to the user
+  service --> command -- : task
+  command -> User : current status, ask new status
+  User --> command : 1 (DONE)
+  command -> service ++ : changeStatus(1, DONE)
+  service -> service : getTask(1)
+  service -> task ++ : changeStatus(DONE)
+  alt status is already DONE
+    task --> service : TodoException(STATUS_UNCHANGED)
+    service --> command : TodoException(STATUS_UNCHANGED)
+    command --> cli : TodoException(STATUS_UNCHANGED)
+    cli -> User : rejection reason
+  else status changes
+    task --> service -- : updated: Task
+    service -> tasks : save(updated)
+    service --> command --
+    command -> User : new status
+    command --> cli --
+  end
+end
+@enduml
