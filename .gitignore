@@ -1,0 +1,17 @@
+# Build output
+/out/
+/build/
+*.class
+*.jar
+
+# Downloaded tools (see scripts/fetch-tools.sh)
+/tools/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
