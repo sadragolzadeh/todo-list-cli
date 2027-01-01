@@ -1,0 +1,46 @@
+@today 2027-01-10
+1
+ali
+ali-pass-1
+1
+sara
+sara-pass-1
+2
+ali
+ali-pass-1
+4
+خرید
+# Empty list
+8
+1
+7
+1
+نان
+1
+
+7
+1
+شیر
+2
+2027-01-12
+7
+1
+میوه
+3
+2027-01-11
+10
+2
+1
+8
+1
+# Unknown list
+8
+99
+3
+# Another user's list
+2
+sara
+sara-pass-1
+8
+1
+0

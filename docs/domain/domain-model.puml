@@ -1,0 +1,83 @@
+@startuml domain-model
+!pragma layout smetana
+skinparam defaultFontName Tahoma
+skinparam dpi 160
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+skinparam class {
+  BackgroundColor<<entity>> #E3F0FF
+  BackgroundColor<<value object>> #FFF6DC
+}
+title Domain model
+
+class User <<entity>> {
+  -id: long
+  -username: Username
+  -passwordHash: PasswordHash
+}
+class TaskList <<entity>> {
+  -id: long
+  -ownerId: long
+  -name: ListName
+  +isOwnedBy(userId: long): boolean
+}
+class Task <<entity>> {
+  -id: long
+  -listId: long
+  -title: TaskTitle
+  -priority: Priority
+  -deadline: Deadline [0..1]
+  -status: TaskStatus
+  +{static} create(id: long, listId: long, title: TaskTitle, priority: Priority, deadline: Deadline): Task
+  +ensureEditable(): void
+  +edit(title: TaskTitle, priority: Priority, deadline: Deadline): Task
+  +changeStatus(newStatus: TaskStatus): Task
+  +isDone(): boolean
+  +isOverdue(today: LocalDate): boolean
+}
+class Username <<value object>> {
+  -value: String
+  +{static} of(raw: String): Username
+}
+class RawPassword <<value object>> {
+  -value: String
+  +{static} of(raw: String): RawPassword
+}
+class PasswordHash <<value object>> {
+  -value: String
+}
+class ListName <<value object>> {
+  -value: String
+  +{static} of(raw: String): ListName
+}
+class TaskTitle <<value object>> {
+  -value: String
+  +{static} of(raw: String): TaskTitle
+}
+class Deadline <<value object>> {
+  -date: LocalDate
+  +{static} onOrAfter(date: LocalDate, today: LocalDate): Deadline
+  +isBefore(day: LocalDate): boolean
+}
+enum Priority <<value object>> {
+  LOW
+  MEDIUM
+  HIGH
+}
+enum TaskStatus <<value object>> {
+  NOT_DONE
+  DONE
+}
+
+User "1" -- "0..*" TaskList : owns >
+TaskList "1" -- "0..*" Task : contains >
+User *-- "1" Username
+User *-- "1" PasswordHash
+RawPassword ..> PasswordHash : hashed into
+TaskList *-- "1" ListName
+Task *-- "1" TaskTitle
+Task *-- "1" Priority
+Task *-- "0..1" Deadline
+Task *-- "1" TaskStatus
+@enduml

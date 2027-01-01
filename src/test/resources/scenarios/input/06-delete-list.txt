@@ -1,0 +1,58 @@
+1
+ali
+ali-pass-1
+1
+sara
+sara-pass-1
+2
+ali
+ali-pass-1
+4
+خرید
+4
+خالی
+7
+1
+نان
+1
+
+# Not a number, unknown, too large
+6
+abc
+6
+99
+6
+99999999999999999999
+# Contains an open task
+6
+1
+# Contains only a done task
+10
+1
+1
+6
+1
+5
+3
+# Belongs to another user
+2
+sara
+sara-pass-1
+6
+2
+3
+2
+ali
+ali-pass-1
+# Empty list is deleted
+6
+2
+5
+# Becomes deletable once its task is deleted
+11
+1
+بله
+6
+1
+5
+0

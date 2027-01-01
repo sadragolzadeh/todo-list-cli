@@ -1,0 +1,17 @@
+@startuml deployment
+!pragma layout smetana
+!include _style.iuml
+title Deployment diagram
+
+actor "User" as user
+node "User's computer" <<device>> {
+  node "Terminal (UTF-8)" <<execution environment>> as terminal
+  node "Java 17+ runtime" <<execution environment>> as jvm {
+    artifact "out/main\n(compiled classes)" as classes
+    database "In-memory maps\n(lost when the program ends)" as maps
+  }
+}
+user --> terminal : keyboard and screen
+terminal --> classes : standard input and output
+classes --> maps : method calls
+@enduml

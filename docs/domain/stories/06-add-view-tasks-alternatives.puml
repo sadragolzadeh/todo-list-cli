@@ -1,0 +1,20 @@
+@startuml 06-add-view-tasks-alternatives
+!include _style.iuml
+title افزودن و مشاهدهٔ کار — مسیرهای جایگزین
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Document(bad, "عنوان، اولویت یا\nمهلت نامعتبر")
+Document(error, "دلیل رد کار")
+Document(foreign, "شناسهٔ فهرست ناموجود\nیا متعلق به دیگری")
+Document(notFound, "پیام «مورد یافت نشد»")
+Folder(empty, "یک فهرست خالی")
+Document(noTasks, "پیام خالی‌بودن فهرست")
+
+activity(1الف, user, "وارد می‌کند", bad, "در", app)
+activity(2الف, app, "نشان می‌دهد", error, "به", user)
+activity(3ب, user, "وارد می‌کند", foreign, "در", app)
+activity(4ب, app, "نشان می‌دهد", notFound, "به", user)
+activity(5ج, user, "برای مشاهده انتخاب می‌کند", empty, "در", app)
+activity(6ج, app, "نشان می‌دهد", noTasks, "به", user)
+@enduml

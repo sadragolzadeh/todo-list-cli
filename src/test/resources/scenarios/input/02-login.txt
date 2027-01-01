@@ -1,0 +1,23 @@
+1
+ali
+ali-pass-1
+# Unknown user, wrong password, empty input
+2
+nobody
+ali-pass-1
+2
+ali
+ali-pass-2
+2
+
+
+# Still a guest
+5
+# Correct credentials
+2
+ ali 
+ali-pass-1
+5
+# Already logged in
+2
+0
