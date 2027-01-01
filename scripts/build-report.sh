@@ -12,7 +12,7 @@ trap 'rm -rf "$page" "$profile"' EXIT
 if [ $# -gt 0 ]; then
   link="<a dir=\"ltr\" href=\"$1\">$1</a>"
 else
-  link="پس از انتشار مخزن افزوده می‌شود"
+  link="<span dir=\"ltr\">todo-list-cli</span>"
 fi
 sed "s|{{REPOSITORY_LINK}}|$link|" docs/report/report.html > "$page"
 "$chrome" --headless --disable-gpu --user-data-dir="$profile" --allow-file-access-from-files \
