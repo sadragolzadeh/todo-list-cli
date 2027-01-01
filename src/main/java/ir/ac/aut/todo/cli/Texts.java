@@ -1,13 +1,16 @@
-package ir.ac.aut.todo.ui;
+package ir.ac.aut.todo.cli;
 
 import ir.ac.aut.todo.model.ErrorCode;
+import ir.ac.aut.todo.model.Priority;
+import ir.ac.aut.todo.model.Task;
+import ir.ac.aut.todo.model.TaskStatus;
 
-/** Persian wording of everything the domain reports as a code. */
-final class Texts {
+/** Persian wording of codes, values and tasks. */
+public final class Texts {
     private Texts() {
     }
 
-    static String error(ErrorCode code) {
+    public static String error(ErrorCode code) {
         return switch (code) {
             case USERNAME_REQUIRED -> "نام کاربری الزامی است.";
             case USERNAME_TAKEN -> "این نام کاربری قبلاً ثبت شده است.";
@@ -26,5 +29,26 @@ final class Texts {
             case STATUS_UNCHANGED -> "کار هم‌اکنون در همین وضعیت است.";
             case DATA_ACCESS_FAILED -> "خطا در دسترسی به داده‌ها؛ دوباره تلاش کنید.";
         };
+    }
+
+    public static String priority(Priority priority) {
+        return switch (priority) {
+            case LOW -> "کم";
+            case MEDIUM -> "متوسط";
+            case HIGH -> "زیاد";
+        };
+    }
+
+    public static String status(TaskStatus status) {
+        return switch (status) {
+            case DONE -> "انجام‌شده";
+            case NOT_DONE -> "انجام‌نشده";
+        };
+    }
+
+    public static String task(Task task) {
+        return "شناسه: " + task.id() + " | عنوان: " + task.title().value()
+                + " | اولویت: " + priority(task.priority())
+                + " | مهلت: " + task.deadline().map(deadline -> deadline.date().toString()).orElse("بدون مهلت");
     }
 }
