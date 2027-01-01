@@ -1,6 +1,7 @@
 package ir.ac.aut.todo.service;
 
 import ir.ac.aut.todo.model.Deadline;
+import ir.ac.aut.todo.model.ErrorCode;
 import ir.ac.aut.todo.model.ListName;
 import ir.ac.aut.todo.model.PasswordHash;
 import ir.ac.aut.todo.model.Priority;
@@ -55,7 +56,7 @@ public class TodoService {
         Username username = Username.of(rawUsername);
         RawPassword password = RawPassword.of(rawPassword);
         if (findUser(username) != null) {
-            throw new TodoException("این نام کاربری قبلاً ثبت شده است.");
+            throw new TodoException(ErrorCode.USERNAME_TAKEN);
         }
         User user = new User(++lastUserId, username, hash(password.value()));
         users.put(user.id(), user);
@@ -66,7 +67,7 @@ public class TodoService {
         requireGuest();
         User user = findUser(new Username(rawUsername.strip()));
         if (user == null || !matches(rawPassword, user.passwordHash())) {
-            throw new TodoException("نام کاربری یا رمز عبور نادرست است.");
+            throw new TodoException(ErrorCode.INVALID_CREDENTIALS);
         }
         currentUser = user;
     }
@@ -91,7 +92,7 @@ public class TodoService {
         ListName name = ListName.of(rawName);
         for (TaskList list : myLists()) {
             if (list.name().equals(name)) {
-                throw new TodoException("فهرستی با این نام دارید.");
+                throw new TodoException(ErrorCode.DUPLICATE_LIST_NAME);
             }
         }
         TaskList list = new TaskList(++lastListId, user.id(), name);
@@ -114,7 +115,7 @@ public class TodoService {
         User user = requireUser();
         TaskList list = lists.get(listId);
         if (list == null || !list.isOwnedBy(user.id())) {
-            throw new TodoException("مورد یافت نشد.");
+            throw new TodoException(ErrorCode.NOT_FOUND);
         }
         return list;
     }
@@ -131,7 +132,7 @@ public class TodoService {
 
     public void deleteList(long listId) {
         if (!tasksOf(listId).isEmpty()) {
-            throw new TodoException("فقط فهرست خالی قابل حذف است؛ این فهرست هنوز کار دارد.");
+            throw new TodoException(ErrorCode.LIST_NOT_EMPTY);
         }
         lists.remove(listId);
     }
@@ -162,7 +163,7 @@ public class TodoService {
         requireUser();
         Task task = tasks.get(taskId);
         if (task == null) {
-            throw new TodoException("مورد یافت نشد.");
+            throw new TodoException(ErrorCode.NOT_FOUND);
         }
         getList(task.listId());
         return task;
@@ -218,14 +219,14 @@ public class TodoService {
 
     private User requireUser() {
         if (currentUser == null) {
-            throw new TodoException("ابتدا وارد حساب شوید.");
+            throw new TodoException(ErrorCode.LOGIN_REQUIRED);
         }
         return currentUser;
     }
 
     private void requireGuest() {
         if (currentUser != null) {
-            throw new TodoException("شما وارد حساب شده‌اید؛ ابتدا از حساب خارج شوید.");
+            throw new TodoException(ErrorCode.ALREADY_LOGGED_IN);
         }
     }
 

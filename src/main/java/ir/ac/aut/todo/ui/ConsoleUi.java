@@ -1,5 +1,6 @@
 package ir.ac.aut.todo.ui;
 
+import ir.ac.aut.todo.model.ErrorCode;
 import ir.ac.aut.todo.model.Priority;
 import ir.ac.aut.todo.model.Task;
 import ir.ac.aut.todo.model.TaskList;
@@ -47,6 +48,8 @@ public class ConsoleUi {
                 try {
                     handle(choice);
                 } catch (TodoException e) {
+                    out.println("خطا: " + Texts.error(e.code()));
+                } catch (InvalidInputException e) {
                     out.println("خطا: " + e.getMessage());
                 }
             }
@@ -93,7 +96,7 @@ public class ConsoleUi {
             case "10" -> changeStatus();
             case "11" -> deleteTask();
             case "12" -> showOverdueTasks();
-            default -> throw new TodoException("گزینهٔ نامعتبر است.");
+            default -> throw new InvalidInputException("گزینهٔ نامعتبر است.");
         }
     }
 
@@ -215,13 +218,13 @@ public class ConsoleUi {
 
     private void requireUser() {
         if (!service.isLoggedIn()) {
-            throw new TodoException("ابتدا وارد حساب شوید.");
+            throw new TodoException(ErrorCode.LOGIN_REQUIRED);
         }
     }
 
     private void requireGuest() {
         if (service.isLoggedIn()) {
-            throw new TodoException("شما وارد حساب شده‌اید؛ ابتدا از حساب خارج شوید.");
+            throw new TodoException(ErrorCode.ALREADY_LOGGED_IN);
         }
     }
 
@@ -251,7 +254,7 @@ public class ConsoleUi {
             case "1", "کم" -> Priority.LOW;
             case "2", "متوسط" -> Priority.MEDIUM;
             case "3", "زیاد" -> Priority.HIGH;
-            default -> throw new TodoException("اولویت باید کم، متوسط یا زیاد باشد.");
+            default -> throw new InvalidInputException("اولویت باید کم، متوسط یا زیاد باشد.");
         };
     }
 
@@ -259,7 +262,7 @@ public class ConsoleUi {
         return switch (latinDigits(text).strip()) {
             case "1", "انجام‌شده" -> TaskStatus.DONE;
             case "2", "انجام‌نشده" -> TaskStatus.NOT_DONE;
-            default -> throw new TodoException("وضعیت باید انجام‌شده یا انجام‌نشده باشد.");
+            default -> throw new InvalidInputException("وضعیت باید انجام‌شده یا انجام‌نشده باشد.");
         };
     }
 
@@ -267,19 +270,19 @@ public class ConsoleUi {
         try {
             return LocalDate.parse(latinDigits(text).strip(), DATE);
         } catch (DateTimeParseException e) {
-            throw new TodoException("مهلت باید یک تاریخ معتبر میلادی به شکل YYYY-MM-DD باشد.");
+            throw new InvalidInputException("مهلت باید یک تاریخ معتبر میلادی به شکل YYYY-MM-DD باشد.");
         }
     }
 
     private long askId(String prompt) {
         String text = latinDigits(ask(prompt)).strip();
         if (!text.matches("-?[0-9]+")) {
-            throw new TodoException("شناسه باید یک عدد صحیح باشد.");
+            throw new InvalidInputException("شناسه باید یک عدد صحیح باشد.");
         }
         try {
             return Long.parseLong(text);
         } catch (NumberFormatException e) {
-            throw new TodoException("مورد یافت نشد.");
+            throw new TodoException(ErrorCode.NOT_FOUND);
         }
     }
 

@@ -7,7 +7,7 @@ public record Deadline(LocalDate date) {
     /** Creates a deadline that is being set today, so it may not be in the past. */
     public static Deadline onOrAfter(LocalDate date, LocalDate today) {
         if (date.isBefore(today)) {
-            throw new TodoException("مهلت نمی‌تواند پیش از امروز باشد.");
+            throw new TodoException(ErrorCode.DEADLINE_IN_PAST);
         }
         return new Deadline(date);
     }

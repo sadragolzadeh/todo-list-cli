@@ -7,7 +7,7 @@ public record ListName(String value) {
     public static ListName of(String raw) {
         String value = raw.strip();
         if (value.isEmpty() || value.codePointCount(0, value.length()) > MAX_LENGTH) {
-            throw new TodoException("نام فهرست باید بین ۱ تا ۴۰ نویسه باشد.");
+            throw new TodoException(ErrorCode.INVALID_LIST_NAME);
         }
         return new ListName(value);
     }
