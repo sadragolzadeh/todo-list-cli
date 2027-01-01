@@ -1,0 +1,20 @@
+@startuml 07-maintain-tasks-main
+!include _style.iuml
+title ویرایش، تغییر وضعیت و حذف کار — مسیر اصلی (داستان‌های ۹ تا ۱۱)
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Document(values, "مقادیر جدید\nکار انجام‌نشده")
+Document(status, "وضعیت جدید کار")
+Folder(count, "تعداد به‌روز\nکارهای باقی‌مانده")
+Document(removal, "درخواست حذف کار")
+Document(question, "پرسش تأیید حذف")
+Document(consent, "تأیید حذف")
+
+activity(1, user, "وارد می‌کند", values, "در", app)
+activity(2, user, "ثبت می‌کند", status, "در", app)
+activity(3, app, "نشان می‌دهد", count, "به", user)
+activity(4, user, "می‌فرستد", removal, "به", app)
+activity(5, app, "می‌پرسد", question, "از", user)
+activity(6, user, "می‌دهد", consent, "به", app)
+@enduml

@@ -1,0 +1,6 @@
+!pragma layout smetana
+!include <domainstory/domainStory>
+skinparam defaultFontName Tahoma
+skinparam dpi 160
+skinparam titleFontSize 16
+skinparam titleFontStyle bold

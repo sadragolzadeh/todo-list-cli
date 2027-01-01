@@ -1,0 +1,14 @@
+@startuml 09-overdue-main
+!include _style.iuml
+title کارهای عقب‌افتاده — مسیر اصلی (داستان ۱۲)
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Document(request, "درخواست کارهای\nعقب‌افتاده")
+Folder(all, "کارهای همهٔ\nفهرست‌های کاربر")
+Folder(overdue, "کارهای عقب‌افتاده با نام فهرست\n(از قدیمی‌ترین مهلت)")
+
+activity(1, user, "می‌فرستد", request, "به", app)
+activity(2, app, "با تاریخ امروز می‌سنجد", all)
+activity(3, app, "نشان می‌دهد", overdue, "به", user)
+@enduml

@@ -1,0 +1,16 @@
+@startuml 05-add-view-tasks-main
+!include _style.iuml
+title افزودن و مشاهدهٔ کار — مسیر اصلی (داستان‌های ۷ و ۸)
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Folder(list, "یک فهرست خودش")
+Document(details, "عنوان، اولویت\nو مهلت اختیاری")
+Document(task, "کار انجام‌نشده\nبا شناسهٔ یکتا")
+Folder(tasks, "کارهای آن فهرست")
+
+activity(1, user, "انتخاب می‌کند", list, "در", app)
+activity(2, user, "وارد می‌کند", details, "در", app)
+activity(3, app, "ثبت می‌کند", task, "برای", user)
+activity(4, app, "نشان می‌دهد", tasks, "به", user)
+@enduml
