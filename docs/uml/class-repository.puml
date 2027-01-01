@@ -1,0 +1,56 @@
+@startuml class-repository
+!pragma layout smetana
+!include _style.iuml
+title Class diagram: repository packages
+
+package model {
+  class TodoException
+}
+package repository {
+  interface UserRepository <<interface>> {
+    +nextId(): long
+    +save(user: User): void
+    +findByUsername(username: Username): Optional<User>
+  }
+  interface TaskListRepository <<interface>> {
+    +nextId(): long
+    +save(list: TaskList): void
+    +findByIdAndOwner(listId: long, ownerId: long): Optional<TaskList>
+    +findByOwner(ownerId: long): List<TaskList>
+    +deleteById(listId: long): void
+  }
+  interface TaskRepository <<interface>> {
+    +nextId(): long
+    +save(task: Task): void
+    +findById(taskId: long): Optional<Task>
+    +findByListId(listId: long): List<Task>
+    +deleteById(taskId: long): void
+  }
+  class DataAccessException {
+    +DataAccessException(cause: Throwable)
+  }
+}
+
+package repository.memory {
+  class InMemoryUserRepository {
+    -users: Map<Long, User>
+    -lastId: long
+  }
+  class InMemoryTaskListRepository {
+    -lists: Map<Long, TaskList>
+    -lastId: long
+  }
+  class InMemoryTaskRepository {
+    -tasks: Map<Long, Task>
+    -lastId: long
+  }
+}
+
+UserRepository <|.. InMemoryUserRepository
+TaskListRepository <|.. InMemoryTaskListRepository
+TaskRepository <|.. InMemoryTaskRepository
+UserRepository ..> DataAccessException : throws
+TaskListRepository ..> DataAccessException : throws
+TaskRepository ..> DataAccessException : throws
+TodoException <|-- DataAccessException
+@enduml

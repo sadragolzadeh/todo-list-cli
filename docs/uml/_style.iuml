@@ -1,0 +1,12 @@
+skinparam defaultFontName Tahoma
+skinparam dpi 160
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #444444
+skinparam class {
+  BackgroundColor #FFFFFF
+  BackgroundColor<<entity>> #E3F0FF
+  BackgroundColor<<record>> #FFF6DC
+  BackgroundColor<<interface>> #E8F7E8
+}
