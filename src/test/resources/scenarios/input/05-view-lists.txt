@@ -1,0 +1,40 @@
+1
+ali
+ali-pass-1
+1
+sara
+sara-pass-1
+2
+ali
+ali-pass-1
+# No lists yet
+5
+4
+خرید
+4
+دانشگاه
+# Empty lists show zero
+5
+7
+1
+نان
+1
+
+7
+1
+شیر
+2
+
+5
+# One of the two tasks is done
+10
+1
+1
+5
+3
+# Another user does not see these lists
+2
+sara
+sara-pass-1
+5
+0
