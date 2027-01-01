@@ -1,0 +1,24 @@
+@startuml 04-lists-alternatives
+!include _style.iuml
+title مدیریت فهرست‌ها — مسیرهای جایگزین
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Document(badName, "نام تکراری یا\nخارج از ۱ تا ۴۰ نویسه")
+Document(nameError, "دلیل رد نام")
+Document(view, "درخواست مشاهده\nبدون داشتن فهرست")
+Document(noLists, "پیام «فهرستی ندارید»")
+Folder(full, "فهرست دارای کار\n(حتی انجام‌شده)")
+Document(deleteError, "دلیل رد حذف")
+Document(foreign, "شناسهٔ ناموجود یا\nمتعلق به دیگری")
+Document(notFound, "پیام «مورد یافت نشد»")
+
+activity(1الف, user, "وارد می‌کند", badName, "در", app)
+activity(2الف, app, "نشان می‌دهد", nameError, "به", user)
+activity(3ب, user, "می‌فرستد", view, "به", app)
+activity(4ب, app, "نشان می‌دهد", noLists, "به", user)
+activity(5ج, user, "برای حذف انتخاب می‌کند", full, "در", app)
+activity(6ج, app, "نشان می‌دهد", deleteError, "به", user)
+activity(7د, user, "وارد می‌کند", foreign, "در", app)
+activity(8د, app, "نشان می‌دهد", notFound, "به", user)
+@enduml

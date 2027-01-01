@@ -1,0 +1,19 @@
+@startuml 01-account-main
+!include _style.iuml
+title حساب کاربری — مسیر اصلی (داستان‌های ۱ تا ۳)
+
+Person(guest, "مهمان")
+System(app, "سامانهٔ کارها")
+Person(user, "کاربر")
+Document(form, "نام کاربری و رمز عبور")
+Document(account, "حساب کاربری")
+Document(login, "مشخصات ورود")
+Folder(lists, "فهرست‌های شخصی")
+Document(session, "نشست ورود")
+
+activity(1, guest, "وارد می‌کند", form, "برای ثبت‌نام در", app)
+activity(2, app, "با رمز هش‌شده می‌سازد", account, "برای", guest)
+activity(3, guest, "وارد می‌کند", login, "برای ورود به", app)
+activity(4, app, "باز می‌کند", lists, "برای", user)
+activity(5, user, "با خروج می‌بندد", session, "در", app)
+@enduml

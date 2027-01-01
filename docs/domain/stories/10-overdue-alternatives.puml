@@ -1,0 +1,12 @@
+@startuml 10-overdue-alternatives
+!include _style.iuml
+title کارهای عقب‌افتاده — مسیر جایگزین
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Document(request, "درخواست کارهای\nعقب‌افتاده")
+Document(none, "پیام «کار عقب‌افتاده‌ای\nندارید»")
+
+activity(1الف, user, "می‌فرستد", request, "به", app)
+activity(2الف, app, "نشان می‌دهد", none, "به", user)
+@enduml

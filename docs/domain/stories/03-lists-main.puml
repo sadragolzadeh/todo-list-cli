@@ -1,0 +1,16 @@
+@startuml 03-lists-main
+!include _style.iuml
+title مدیریت فهرست‌ها — مسیر اصلی (داستان‌های ۴ تا ۶)
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Document(name, "نام فهرست")
+Folder(list, "فهرست خالی تازه")
+Folder(overview, "فهرست‌ها با تعداد\nکارهای باقی‌مانده")
+Folder(empty, "فهرست خالی")
+
+activity(1, user, "وارد می‌کند", name, "در", app)
+activity(2, app, "می‌سازد", list, "برای", user)
+activity(3, app, "نشان می‌دهد", overview, "به", user)
+activity(4, user, "حذف می‌کند", empty, "از", app)
+@enduml

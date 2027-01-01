@@ -1,0 +1,24 @@
+@startuml 08-maintain-tasks-alternatives
+!include _style.iuml
+title ویرایش، تغییر وضعیت و حذف کار — مسیرهای جایگزین
+
+Person(user, "کاربر")
+System(app, "سامانهٔ کارها")
+Document(done, "ویرایش کار انجام‌شده\nیا با یک مقدار نامعتبر")
+Document(editError, "دلیل رد، بدون\nثبت هیچ تغییری")
+Document(same, "وضعیت فعلی کار\nبه‌عنوان وضعیت جدید")
+Document(statusError, "دلیل رد تغییر وضعیت")
+Document(cancel, "انصراف از حذف")
+Folder(kept, "فهرست با همان کار")
+Document(foreign, "شناسهٔ کار ناموجود\nیا متعلق به دیگری")
+Document(notFound, "پیام «مورد یافت نشد»")
+
+activity(1الف, user, "می‌فرستد", done, "به", app)
+activity(2الف, app, "نشان می‌دهد", editError, "به", user)
+activity(3ب, user, "ثبت می‌کند", same, "در", app)
+activity(4ب, app, "نشان می‌دهد", statusError, "به", user)
+activity(5ج, user, "اعلام می‌کند", cancel, "به", app)
+activity(6ج, app, "نگه می‌دارد", kept, "برای", user)
+activity(7د, user, "وارد می‌کند", foreign, "در", app)
+activity(8د, app, "نشان می‌دهد", notFound, "به", user)
+@enduml

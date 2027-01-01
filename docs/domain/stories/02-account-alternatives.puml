@@ -1,0 +1,20 @@
+@startuml 02-account-alternatives
+!include _style.iuml
+title حساب کاربری — مسیرهای جایگزین
+
+Person(guest, "مهمان")
+System(app, "سامانهٔ کارها")
+Document(badForm, "مشخصات ناقص، نام تکراری\nیا رمز کوتاه‌تر از ۸ نویسه")
+Document(regError, "دلیل رد ثبت‌نام")
+Document(badLogin, "نام کاربری یا رمز نادرست")
+Document(loginError, "پیام خطای ورود")
+Document(request, "درخواست کار با فهرست‌ها\nپس از خروج")
+Document(needLogin, "پیام «ابتدا وارد حساب شوید»")
+
+activity(1الف, guest, "وارد می‌کند", badForm, "در", app)
+activity(2الف, app, "نشان می‌دهد", regError, "به", guest)
+activity(3ب, guest, "وارد می‌کند", badLogin, "در", app)
+activity(4ب, app, "نشان می‌دهد", loginError, "به", guest)
+activity(5ج, guest, "می‌فرستد", request, "به", app)
+activity(6ج, app, "نشان می‌دهد", needLogin, "به", guest)
+@enduml
