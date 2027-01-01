@@ -1,0 +1,32 @@
+# Username is required, also when it is only spaces
+1
+
+ali-pass-1
+1
+   
+ali-pass-1
+# Password is required and needs at least 8 characters
+1
+ali
+
+1
+ali
+1234567
+# Exactly 8 characters is accepted and the name is trimmed
+1
+  ali  
+12345678
+# The trimmed name is already taken
+1
+ ali 
+another-pass
+# The rejected registration did not change the first account
+2
+ali
+another-pass
+2
+ali
+12345678
+# A logged-in user cannot register
+1
+0

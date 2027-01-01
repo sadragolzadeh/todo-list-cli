@@ -1,0 +1,37 @@
+1
+ali
+ali-pass-1
+1
+sara
+sara-pass-1
+2
+ali
+ali-pass-1
+# Empty, only spaces, 41 characters
+4
+
+4
+   
+4
+ننننننننننننننننننننننننننننننننننننننننن
+5
+# 1 and 40 characters, trimmed
+4
+ ا 
+4
+نننننننننننننننننننننننننننننننننننننننن
+4
+  خرید  
+# Same name again after trimming
+4
+خرید 
+5
+3
+# Another user may use the same name
+2
+sara
+sara-pass-1
+4
+خرید
+5
+0

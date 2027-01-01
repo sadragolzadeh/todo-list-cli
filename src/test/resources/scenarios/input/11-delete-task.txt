@@ -1,0 +1,67 @@
+1
+ali
+ali-pass-1
+1
+sara
+sara-pass-1
+2
+ali
+ali-pass-1
+4
+خرید
+7
+1
+نان
+1
+
+7
+1
+شیر
+2
+
+# Cancelled, and anything but yes also cancels
+11
+1
+خیر
+11
+1
+
+8
+1
+# Open task
+11
+1
+بله
+8
+1
+# Done task
+10
+2
+1
+11
+2
+yes
+8
+1
+# Already deleted
+11
+1
+7
+1
+میوه
+1
+
+3
+# Another user's task
+2
+sara
+sara-pass-1
+11
+3
+3
+2
+ali
+ali-pass-1
+8
+1
+0

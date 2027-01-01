@@ -1,0 +1,11 @@
+# Unknown options are rejected
+13
+abc
+
+# Persian digits work in the menu
+۱
+ali
+ali-pass-1
+۲
+ali
+# Input ends in the middle of a login
