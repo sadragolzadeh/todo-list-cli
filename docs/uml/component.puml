@@ -1,0 +1,43 @@
+@startuml component
+!pragma layout smetana
+!include _style.iuml
+left to right direction
+skinparam nodesep 45
+skinparam ranksep 95
+title Component diagram
+
+component cli
+component service
+component "repository.memory" as memory
+component model
+component bootstrap
+interface AccountService
+interface TaskListService
+interface TaskService
+interface OverdueTaskService
+interface UserRepository
+interface TaskListRepository
+interface TaskRepository
+
+bootstrap ..> cli
+cli ..> AccountService
+cli ..> TaskListService
+cli ..> TaskService
+cli ..> OverdueTaskService
+AccountService -- service
+TaskListService -- service
+TaskService -- service
+OverdueTaskService -- service
+service ..> UserRepository
+service ..> TaskListRepository
+service ..> TaskRepository
+UserRepository -- memory
+TaskListRepository -- memory
+TaskRepository -- memory
+memory ..> model
+note bottom of bootstrap
+  bootstrap creates and connects
+  the repositories, services and cli.
+  cli and service use model as well.
+end note
+@enduml
